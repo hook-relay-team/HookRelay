@@ -1,0 +1,295 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* `.dark` on <html> switches every token below; set before paint by the script in index.html. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Every colour in the app comes from one of these semantic variables, so a
+ * component never says "zinc-900": it says "foreground". One accent (brand) per view.
+ */
+:root {
+  --background: oklch(0.995 0.002 260);
+  --foreground: oklch(0.21 0.01 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.01 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.01 260);
+
+  --primary: oklch(0.21 0.01 260);
+  --primary-foreground: oklch(0.985 0.002 260);
+  --secondary: oklch(0.965 0.004 260);
+  --secondary-foreground: oklch(0.25 0.01 260);
+  --muted: oklch(0.965 0.004 260);
+  --muted-foreground: oklch(0.48 0.012 260); /* 6.4:1 on background */
+  --accent: oklch(0.955 0.005 260); /* hover surface */
+  --accent-foreground: oklch(0.21 0.01 260);
+
+  --border: oklch(0.92 0.005 260);
+  --input: oklch(0.88 0.006 260);
+  --ring: oklch(0.6 0.11 190);
+
+  --brand: oklch(0.78 0.13 188); /* fresh teal fill, dark text on it */
+  --brand-foreground: oklch(0.2 0.04 192);
+  --brand-ink: oklch(0.45 0.09 192); /* brand as text on light surfaces, 6:1 */
+  --brand-soft: oklch(0.965 0.035 188);
+  /* The far end of brand gradients: darker in light mode, lighter in dark, so text on it keeps its contrast. */
+  --brand-deep: oklch(0.66 0.12 200);
+
+  --success: oklch(0.45 0.12 155);
+  --success-soft: oklch(0.96 0.04 155);
+  --warning: oklch(0.48 0.11 65);
+  --warning-soft: oklch(0.96 0.05 85);
+  --danger: oklch(0.5 0.19 25);
+  --danger-foreground: oklch(0.99 0 0);
+  --danger-soft: oklch(0.96 0.03 25);
+
+  --chart-1: oklch(0.55 0.15 155); /* succeeded */
+  --chart-2: oklch(0.58 0.19 25); /* failed */
+  --chart-3: oklch(0.55 0.1 200); /* latency p50 */
+  --chart-4: oklch(0.7 0.13 75); /* latency p95 */
+  --chart-grid: oklch(0.93 0.005 260);
+
+  --radius: 0.5rem;
+  --shadow-pop:
+    0 8px 24px -8px oklch(0.2 0.02 260 / 0.18), 0 2px 6px -2px oklch(0.2 0.02 260 / 0.1);
+}
+
+.dark {
+  --background: oklch(0.155 0.006 260);
+  --foreground: oklch(0.955 0.004 260);
+  --card: oklch(0.185 0.007 260);
+  --card-foreground: oklch(0.955 0.004 260);
+  --popover: oklch(0.2 0.008 260);
+  --popover-foreground: oklch(0.955 0.004 260);
+
+  --primary: oklch(0.955 0.004 260);
+  --primary-foreground: oklch(0.18 0.008 260);
+  --secondary: oklch(0.235 0.009 260);
+  --secondary-foreground: oklch(0.94 0.004 260);
+  --muted: oklch(0.225 0.008 260);
+  --muted-foreground: oklch(0.72 0.012 260); /* 6.9:1 on background */
+  --accent: oklch(0.245 0.01 260);
+  --accent-foreground: oklch(0.955 0.004 260);
+
+  --border: oklch(0.28 0.01 260);
+  --input: oklch(0.33 0.011 260);
+  --ring: oklch(0.78 0.12 188);
+
+  --brand: oklch(0.8 0.13 188);
+  --brand-foreground: oklch(0.18 0.03 192);
+  --brand-ink: oklch(0.82 0.12 188);
+  --brand-soft: oklch(0.28 0.05 192);
+  --brand-deep: oklch(0.7 0.12 200);
+
+  --success: oklch(0.78 0.15 155);
+  --success-soft: oklch(0.27 0.05 155);
+  --warning: oklch(0.82 0.13 85);
+  --warning-soft: oklch(0.29 0.05 80);
+  --danger: oklch(0.74 0.16 25);
+  --danger-foreground: oklch(0.16 0.02 25);
+  --danger-soft: oklch(0.28 0.06 25);
+
+  --chart-1: oklch(0.72 0.16 155);
+  --chart-2: oklch(0.7 0.18 25);
+  --chart-3: oklch(0.78 0.12 195);
+  --chart-4: oklch(0.82 0.13 85);
+  --chart-grid: oklch(0.27 0.01 260);
+
+  --shadow-pop: 0 8px 28px -8px oklch(0 0 0 / 0.6), 0 2px 6px -2px oklch(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-deep: var(--brand-deep);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-soft: var(--danger-soft);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --shadow-pop: var(--shadow-pop);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  /* One focus treatment everywhere; visible for keyboard users only. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 25%, transparent);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Syntax highlighting (shiki emits CSS variables per theme; we pick by the .dark class). */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+/*
+ * Soft gradients, used for atmosphere and never for meaning. Single hue (the brand blue), mixed from
+ * the theme tokens so light and dark both follow. Edges fade to transparent: nothing has a hard line.
+ */
+@layer utilities {
+  .bg-hero-glow {
+    background-image: radial-gradient(
+      70% 60% at 50% 0%,
+      color-mix(in oklab, var(--brand) 20%, transparent),
+      transparent 75%
+    );
+  }
+  .dark .bg-hero-glow {
+    background-image: radial-gradient(
+      70% 60% at 50% 0%,
+      color-mix(in oklab, var(--brand) 26%, transparent),
+      transparent 75%
+    );
+  }
+  .bg-glow {
+    background-image: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--brand) 22%, transparent),
+      transparent
+    );
+  }
+  .dark .bg-glow {
+    background-image: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--brand) 30%, transparent),
+      transparent
+    );
+  }
+  /* A band of tint that fades in and out, so a section is felt rather than outlined. */
+  .bg-wash {
+    background-image: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in oklab, var(--brand) 8%, transparent) 30%,
+      color-mix(in oklab, var(--brand) 8%, transparent) 70%,
+      transparent
+    );
+  }
+  .dark .bg-wash {
+    background-image: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in oklab, var(--brand) 11%, transparent) 30%,
+      color-mix(in oklab, var(--brand) 11%, transparent) 70%,
+      transparent
+    );
+  }
+  .bg-cta {
+    background-image: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  }
+  /* The dark panel: deep ink in light mode, a raised surface with a hint of blue in dark mode. */
+  .bg-panel {
+    background-image: linear-gradient(
+      145deg,
+      var(--foreground),
+      color-mix(in oklab, var(--foreground) 68%, var(--brand-deep))
+    );
+  }
+  .dark .bg-panel {
+    background-image: linear-gradient(
+      145deg,
+      var(--card),
+      color-mix(in oklab, var(--card) 82%, var(--brand))
+    );
+  }
+}
+
+/* Slow drift for decorative shapes: transform only, and the reduced-motion rule above stops it. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4deg);
+  }
+}
+@layer utilities {
+  .animate-drift {
+    animation: drift 14s ease-in-out infinite;
+  }
+  .animate-drift-slow {
+    animation: drift 22s ease-in-out infinite reverse;
+  }
+}
