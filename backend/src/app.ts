@@ -1,7 +1,7 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
-import helmet from 'helmet';
+import helmetModule from 'helmet';
 import { fileURLToPath } from 'node:url';
 import swaggerUi from 'swagger-ui-express';
 import { buildOpenApiDocument } from './docs/openapi.js';
@@ -15,6 +15,9 @@ import { authRouter, meRouter } from './routes/auth.routes.js';
 import { healthRouter } from './routes/health.routes.js';
 import { projectRouter } from './routes/project.routes.js';
 import { v1Router } from './routes/v1.routes.js';
+
+// Vercel's CJS type resolution sees helmet's default export as the module namespace; unwrap it.
+const helmet = (helmetModule as unknown as { default?: typeof helmetModule }).default ?? helmetModule;
 
 export function createApp() {
   const app = express();
