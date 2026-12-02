@@ -36,16 +36,6 @@ export const resetPassword: RequestHandler = async (req, res) => {
   res.json({ ok: true });
 };
 
-export const verifyEmail: RequestHandler = async (req, res) => {
-  await auth.verifyEmail(body<z.infer<typeof s.verifyBody>>(req).token);
-  res.json({ ok: true });
-};
-
-export const resendVerification: RequestHandler = async (req, res) => {
-  await auth.resendVerification(req.userId!);
-  res.json({ ok: true });
-};
-
 export const me: RequestHandler = async (req, res) => {
   res.json({ user: auth.publicUser(await auth.getUser(req.userId!)) });
 };

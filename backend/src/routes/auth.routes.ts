@@ -13,8 +13,6 @@ authRouter.post('/refresh', c.refresh);
 authRouter.post('/logout', c.logout);
 authRouter.post('/forgot-password', validate({ body: s.forgotBody }), c.forgotPassword);
 authRouter.post('/reset-password', validate({ body: s.resetBody }), c.resetPassword);
-authRouter.post('/verify-email', validate({ body: s.verifyBody }), c.verifyEmail);
-authRouter.post('/resend-verification', requireAuth, c.resendVerification);
 
 export const meRouter = Router();
 meRouter.use(requireAuth);

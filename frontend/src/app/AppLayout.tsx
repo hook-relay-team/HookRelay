@@ -1,10 +1,8 @@
 import { House, LogOut, Search, UserRound } from 'lucide-react';
 import { useEffect } from 'react';
 import { Navigate, Outlet, useLocation, useMatches, useNavigate } from 'react-router';
-import { toast } from 'sonner';
 import {
   AppShell,
-  Banner,
   Button,
   Container,
   DropdownMenu,
@@ -21,10 +19,9 @@ import {
   TopBar,
   type Crumb,
 } from '@/components';
-import { useLogout, useResendVerification, useSession } from '@/features/auth/api';
+import { useLogout, useSession } from '@/features/auth/api';
 import { ProjectSwitcher } from '@/features/projects/components';
 import { useProjects } from '@/features/projects/api';
-import { errorMessage } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { useUi } from '@/stores/ui';
 import { CommandPalette, usePaletteHotkey } from './CommandPalette';
@@ -93,36 +90,6 @@ function UserMenu({ collapsed, projectId }: { collapsed: boolean; projectId: str
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
-}
-
-function VerifyEmailBanner() {
-  const { data: user } = useSession();
-  const resend = useResendVerification();
-  if (!user || user.emailVerified) return null;
-  return (
-    <Banner
-      tone="warning"
-      title="Verify your email"
-      className="mb-6"
-      action={
-        <Button
-          size="sm"
-          variant="outline"
-          loading={resend.isPending}
-          onClick={() =>
-            resend.mutate(undefined, {
-              onSuccess: () => toast.success('Verification email sent'),
-              onError: (e) => toast.error(errorMessage(e)),
-            })
-          }
-        >
-          Resend email
-        </Button>
-      }
-    >
-      We sent a link to {user.email}. Verifying keeps your account recoverable.
-    </Banner>
   );
 }
 
@@ -214,7 +181,6 @@ export function AppLayout() {
         }
       >
         <Container className="py-6 sm:py-8">
-          <VerifyEmailBanner />
           <Outlet />
         </Container>
       </AppShell>

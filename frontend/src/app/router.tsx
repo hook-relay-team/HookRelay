@@ -7,7 +7,6 @@ import {
   LoginPage,
   ResetPasswordPage,
   SignupPage,
-  VerifyEmailPage,
 } from '@/features/auth/pages';
 import { PublicLayout } from '@/features/public/PublicLayout';
 
@@ -38,7 +37,6 @@ const routes: RouteObject[] = [
           { path: '/signup', element: <SignupPage /> },
           { path: '/forgot-password', element: <ForgotPasswordPage /> },
           { path: '/reset-password', element: <ResetPasswordPage /> },
-          { path: '/verify-email', element: <VerifyEmailPage /> },
         ],
       },
       {

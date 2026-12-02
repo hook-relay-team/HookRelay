@@ -1,19 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LogoMark } from '@/components/layout/LogoMark';
-import { CheckCircle2, XCircle } from 'lucide-react';
-import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate, Outlet, useNavigate, useSearchParams } from 'react-router';
 import { Banner, Button, Form, FormError, InputField, ThemeToggle } from '@/components';
 import { errorMessage, fieldErrors } from '@/lib/api';
-import {
-  useForgotPassword,
-  useLogin,
-  useResetPassword,
-  useSession,
-  useSignup,
-  useVerifyEmail,
-} from './api';
+import { useForgotPassword, useLogin, useResetPassword, useSession, useSignup } from './api';
 import {
   forgotSchema,
   loginSchema,
@@ -291,52 +282,6 @@ export function ResetPasswordPage() {
           Update password
         </Button>
       </Form>
-    </AuthCard>
-  );
-}
-
-export function VerifyEmailPage() {
-  const [params] = useSearchParams();
-  const token = params.get('token') ?? '';
-  const verify = useVerifyEmail();
-  const started = useRef(false);
-
-  // Tokens are single-use, so guard against React StrictMode running this effect twice.
-  useEffect(() => {
-    if (!token || started.current) return;
-    started.current = true;
-    verify.mutate({ token });
-  }, [token, verify]);
-
-  return (
-    <AuthCard title="Email verification">
-      {verify.isSuccess ? (
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 text-success">
-            <CheckCircle2 className="size-5" aria-hidden /> Your email is verified.
-          </div>
-          <Button asChild className="w-full">
-            <Link to="/app">Continue</Link>
-          </Button>
-        </div>
-      ) : verify.isError || !token ? (
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 text-danger">
-            <XCircle className="size-5" aria-hidden />
-            {token ? errorMessage(verify.error) : 'This link is missing its token.'}
-          </div>
-          <p className="text-sm text-muted-foreground">
-            Links expire after 48 hours and work once. Sign in to request a new one.
-          </p>
-          <Button asChild variant="outline" className="w-full">
-            <Link to="/login">Go to sign in</Link>
-          </Button>
-        </div>
-      ) : (
-        <p role="status" className="text-sm text-muted-foreground">
-          Verifying your email…
-        </p>
-      )}
     </AuthCard>
   );
 }

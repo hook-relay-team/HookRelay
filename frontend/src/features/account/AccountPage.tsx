@@ -139,15 +139,7 @@ export function AccountPage() {
         <Section title="Profile">
           <Card>
             <CardContent className="space-y-5">
-              <KeyValueList
-                items={[
-                  { label: 'Email', value: user.email },
-                  {
-                    label: 'Email status',
-                    value: user.emailVerified ? 'Verified' : 'Not verified yet',
-                  },
-                ]}
-              />
+              <KeyValueList items={[{ label: 'Email', value: user.email }]} />
               <Form
                 form={profileForm}
                 className="max-w-md"

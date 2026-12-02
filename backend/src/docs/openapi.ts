@@ -116,7 +116,7 @@ op({
   tag: 'Auth',
   auth: 'none',
   summary: 'Create an account',
-  description: 'Signs the user in (session cookies are set) and sends a verification email.',
+  description: 'Signs the user in (session cookies are set).',
   body: au.signupBody,
   status: 201,
   response: user,
@@ -171,23 +171,6 @@ op({
   body: au.resetBody,
   response: r.okResponse,
 });
-op({
-  method: 'post',
-  path: '/api/auth/verify-email',
-  tag: 'Auth',
-  auth: 'none',
-  summary: 'Verify an email address',
-  body: au.verifyBody,
-  response: r.okResponse,
-});
-op({
-  method: 'post',
-  path: '/api/auth/resend-verification',
-  tag: 'Auth',
-  summary: 'Resend the verification email',
-  response: r.okResponse,
-});
-
 // ---------------------------------------------------------------- Profile
 op({
   method: 'get',

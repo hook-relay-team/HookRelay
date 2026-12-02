@@ -62,17 +62,6 @@ export const useResetPassword = () =>
       unwrap(api.POST('/api/auth/reset-password', { body })),
   });
 
-export function useVerifyEmail() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (body: { token: string }) => unwrap(api.POST('/api/auth/verify-email', { body })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.me }),
-  });
-}
-
-export const useResendVerification = () =>
-  useMutation({ mutationFn: () => unwrap(api.POST('/api/auth/resend-verification')) });
-
 export function useUpdateProfile() {
   const qc = useQueryClient();
   return useMutation({

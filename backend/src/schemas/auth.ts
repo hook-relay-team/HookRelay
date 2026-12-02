@@ -18,10 +18,6 @@ export const forgotBody = z.object({ email: z.email() }).openapi('ForgotPassword
 export const resetBody = z
   .object({ token: z.string().min(10).max(200), password })
   .openapi('ResetPasswordBody');
-export const verifyBody = z
-  .object({ token: z.string().min(10).max(200) })
-  .openapi('VerifyEmailBody');
-
 export const updateProfileBody = z
   .object({ name: z.string().trim().min(1).max(100) })
   .openapi('UpdateProfileBody');

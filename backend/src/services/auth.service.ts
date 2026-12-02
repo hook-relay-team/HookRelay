@@ -25,7 +25,7 @@ export function publicUser(u: InstanceType<typeof User>) {
   };
 }
 
-const cookieBase = { httpOnly: true, secure: isProd, sameSite: 'lax' } as const;
+const cookieBase = { httpOnly: true, secure: isProd, sameSite: isProd ? 'none' : 'lax' } as const;
 
 export function clearSession(res: Response) {
   res.clearCookie(ACCESS_COOKIE, { ...cookieBase, path: '/' });
@@ -55,21 +55,6 @@ async function issueSession(res: Response, userId: string, familyId: string = ra
   res.cookie(REFRESH_COOKIE, refresh, { ...cookieBase, path: '/api/auth', maxAge: ttl });
 }
 
-async function sendVerification(user: InstanceType<typeof User>) {
-  const token = randomToken();
-  await AuthToken.create({
-    userId: user._id,
-    type: 'verify',
-    tokenHash: sha256(token),
-    expiresAt: new Date(Date.now() + 2 * DAY),
-  });
-  await sendMail({
-    to: user.email,
-    subject: 'Verify your HookRelay email',
-    text: `Welcome to HookRelay!\n\nVerify your email: ${env.APP_URL}/verify-email?token=${token}\n\nThe link expires in 48 hours.`,
-  });
-}
-
 export async function signup(
   res: Response,
   input: { email: string; name: string; password: string },
@@ -81,8 +66,8 @@ export async function signup(
     email: input.email,
     name: input.name,
     passwordHash: await argon2.hash(input.password),
+    emailVerified: true, // email verification is disabled
   });
-  await sendVerification(user);
   await issueSession(res, user.id as string);
   return publicUser(user);
 }
@@ -163,18 +148,6 @@ export async function resetPassword(token: string, password: string) {
   const userId = await consumeToken(token, 'reset');
   await User.updateOne({ _id: userId }, { passwordHash: await argon2.hash(password) });
   await RefreshToken.deleteMany({ userId }); // sign out everywhere
-}
-
-export async function verifyEmail(token: string) {
-  const userId = await consumeToken(token, 'verify');
-  await User.updateOne({ _id: userId }, { emailVerified: true });
-}
-
-export async function resendVerification(userId: string) {
-  const user = await User.findById(userId);
-  if (!user || user.emailVerified) return;
-  await AuthToken.deleteMany({ userId, type: 'verify' });
-  await sendVerification(user);
 }
 
 export async function getUser(userId: string) {
