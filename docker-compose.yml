@@ -1,0 +1,100 @@
+# HookRelay, whole stack:  docker compose up --build
+#   web            http://localhost:8080   (dashboard, docs; proxies /api to the API)
+#   api            http://localhost:4000   (API + Swagger UI at /api/docs)
+#   mock-receiver  http://localhost:4100   (a webhook receiver you can point endpoints at)
+#
+# The defaults below are for LOCAL USE ONLY. For anything shared, copy .env.example to .env
+# and set real secrets (JWT_ACCESS_SECRET, ENCRYPTION_KEY) and ALLOW_PRIVATE_TARGETS=false.
+
+x-backend-env: &backend-env
+  NODE_ENV: production
+  MONGO_URI: mongodb://mongo:27017/hookrelay
+  REDIS_URL: redis://redis:6379
+  JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-dev-only-jwt-secret-change-me-0123456789}
+  # base64 of 32 bytes. Losing or changing this makes stored signing secrets unreadable.
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:-bG9jYWwtZGV2LW9ubHktZW5jcnlwdGlvbi1rZXktISE=}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+  APP_URL: ${APP_URL:-http://localhost:8080}
+  SMTP_URL: ${SMTP_URL:-}
+  MAIL_FROM: ${MAIL_FROM:-HookRelay <no-reply@hookrelay.local>}
+  # The bundled mock receiver lives on a private Docker address, so this must be true to use it.
+  ALLOW_PRIVATE_TARGETS: ${ALLOW_PRIVATE_TARGETS:-true}
+  MOCK_RECEIVER_URL: http://mock-receiver:4100
+  MOCK_RECEIVER_PORT: "4100"
+
+services:
+  mongo:
+    image: mongo:8 # the dashboard uses $percentile, which needs MongoDB 7+
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    image: hookrelay/backend:local
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: "4000"
+    ports:
+      - "4000:4000"
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  # Same image as the API, different command. Run more than one for throughput.
+  worker:
+    image: hookrelay/backend:local
+    restart: unless-stopped
+    command: ["node", "dist/worker.js"]
+    environment: *backend-env
+    healthcheck:
+      disable: true # the image's health check probes the API port
+    stop_grace_period: 90s # lets in-flight deliveries finish on SIGTERM
+    depends_on:
+      api: { condition: service_healthy }
+
+  mock-receiver:
+    image: hookrelay/backend:local
+    restart: unless-stopped
+    command: ["node", "dist/mock-receiver/index.js"]
+    environment:
+      MOCK_RECEIVER_PORT: "4100"
+    ports:
+      - "4100:4100"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4100/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  mongo-data:
+  redis-data:

@@ -1,0 +1,12 @@
+{
+  "name": "hookrelay",
+  "private": true,
+  "description": "Repo-level tooling only. backend/ and frontend/ are independent projects with their own package.json.",
+  "scripts": {
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3"
+  }
+}
