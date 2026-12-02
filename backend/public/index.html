@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HookRelay API</title>
+    <meta name="description" content="HookRelay webhook delivery API: status, documentation and OpenAPI contract." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <p class="badge">API</p>
+      <h1>HookRelay API</h1>
+      <p class="lead">
+        Reliable webhook delivery: send an event once, we sign it, deliver it to every endpoint
+        that subscribed, retry what fails and keep a log of every attempt.
+      </p>
+      <ul class="links">
+        <li><a href="/api/docs">Interactive API reference (Swagger UI)</a></li>
+        <li><a href="/api/openapi.json">OpenAPI contract (JSON)</a></li>
+        <li><a href="/healthz">Health check</a></li>
+        <li><a href="/readyz">Readiness check</a></li>
+      </ul>
+      <p class="note">
+        This page is served by Express with <code>express.static()</code> from
+        <code>backend/public</code>. The web app is a separate project in <code>frontend/</code>.
+      </p>
+    </main>
+  </body>
+</html>
