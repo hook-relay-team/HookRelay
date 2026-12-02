@@ -202,19 +202,6 @@
           "password"
         ]
       },
-      "VerifyEmailBody": {
-        "type": "object",
-        "properties": {
-          "token": {
-            "type": "string",
-            "minLength": 10,
-            "maxLength": 200
-          }
-        },
-        "required": [
-          "token"
-        ]
-      },
       "UpdateProfileBody": {
         "type": "object",
         "properties": {
@@ -1518,7 +1505,7 @@
           "Auth"
         ],
         "summary": "Create an account",
-        "description": "Signs the user in (session cookies are set) and sends a verification email.",
+        "description": "Signs the user in (session cookies are set).",
         "security": [],
         "requestBody": {
           "required": true,
@@ -1782,102 +1769,6 @@
           },
           "400": {
             "description": "Validation failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Rate limited",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/auth/verify-email": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "summary": "Verify an email address",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/VerifyEmailBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Ok"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Validation failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Rate limited",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/auth/resend-verification": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "summary": "Resend the verification email",
-        "security": [
-          {
-            "cookieAuth": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Ok"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Not authenticated",
             "content": {
               "application/json": {
                 "schema": {

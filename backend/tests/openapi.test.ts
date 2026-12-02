@@ -158,9 +158,6 @@ describe('contract: real responses match the documented schemas', () => {
     const call = client(agent);
     const creds = { email: 'contract@example.com', name: 'Contract', password: 'contract-pass-1' };
     await call('post', '/api/auth/signup', { body: creds, status: 201 });
-    await call('post', '/api/auth/resend-verification', { status: 200 });
-    const verify = outbox.at(-1)!.text.match(/token=(\S+)/)![1]!;
-    await call('post', '/api/auth/verify-email', { body: { token: verify }, status: 200 });
     await call('get', '/api/me', { status: 200 });
     await call('patch', '/api/me', { body: { name: 'Renamed' }, status: 200 });
     await call('post', '/api/me/password', {

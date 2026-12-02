@@ -20,7 +20,7 @@ describe('auth flow', () => {
   it('signs up, sets httpOnly cookies, and serves /me', async () => {
     const agent = newAgent();
     const res = await agent.post('/api/auth/signup').send(credentials).expect(201);
-    expect(res.body.user).toMatchObject({ email: credentials.email, emailVerified: false });
+    expect(res.body.user).toMatchObject({ email: credentials.email, emailVerified: true });
     expect(cookieValue(res, 'hr_access')).toMatch(/HttpOnly/i);
     expect(cookieValue(res, 'hr_refresh')).toMatch(/Path=\/api\/auth/);
     expect(JSON.stringify(res.body)).not.toContain('passwordHash');
@@ -67,15 +67,6 @@ describe('auth flow', () => {
     await request(createApp()).post('/api/auth/refresh').set('Cookie', oldRefresh).expect(401);
     await request(createApp()).post('/api/auth/refresh').set('Cookie', newRefresh).expect(401);
     expect(await RefreshToken.countDocuments({ revokedAt: null })).toBe(0);
-  });
-
-  it('verifies email with a one-time token', async () => {
-    const agent = newAgent();
-    await agent.post('/api/auth/signup').send(credentials).expect(201);
-    const token = tokenFrom(/token=(\S+)/);
-    await agent.post('/api/auth/verify-email').send({ token }).expect(200);
-    expect((await agent.get('/api/me')).body.user.emailVerified).toBe(true);
-    await agent.post('/api/auth/verify-email').send({ token }).expect(400);
   });
 
   it('resets a password and signs out other sessions', async () => {
