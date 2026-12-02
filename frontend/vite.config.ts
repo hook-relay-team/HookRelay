@@ -6,6 +6,11 @@ import { defineConfig } from 'vitest/config';
 // In dev the API is proxied, so cookies stay same-origin (no CORS, no SameSite trouble).
 const apiTarget = process.env.VITE_DEV_API_TARGET ?? 'http://localhost:4000';
 
+// Absolute URL for og:image / canonical tags: explicit VITE_SITE_URL, else Vercel's production domain.
+process.env.VITE_SITE_URL ??= process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : '';
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   // Never inline assets as data: URLs: the production CSP (font-src 'self') forbids them.
