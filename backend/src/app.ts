@@ -17,7 +17,7 @@ import { projectRouter } from './routes/project.routes.js';
 import { v1Router } from './routes/v1.routes.js';
 
 // Vercel's CJS type resolution sees helmet's default export as the module namespace; unwrap it.
-const helmet = (helmetModule as unknown as { default?: typeof helmetModule }).default ?? helmetModule;
+const helmet = ((helmetModule as { default?: unknown }).default ?? helmetModule) as () => express.RequestHandler;
 
 export function createApp() {
   const app = express();
