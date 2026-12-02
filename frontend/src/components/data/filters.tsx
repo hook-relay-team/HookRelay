@@ -1,4 +1,4 @@
-import { CalendarDays, Search, X } from 'lucide-react';
+import { CalendarDays, Search, X } from '@/components/icons';
 import { useEffect, useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {

@@ -18,7 +18,7 @@ import {
   columnHelper,
   type KeyValue,
 } from '@/components';
-import { LayoutDashboard, Link2 } from 'lucide-react';
+import { LayoutDashboard, Link2 } from '@/components/icons';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router';
 

@@ -8,7 +8,7 @@ import {
   Radio,
   Send,
   Webhook,
-} from 'lucide-react';
+} from '@/components/icons';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import {

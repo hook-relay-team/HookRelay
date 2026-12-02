@@ -1,4 +1,4 @@
-import { Eye, Pause, Pencil, Play, Plus, Send, Trash2, Webhook } from 'lucide-react';
+import { Eye, Pause, Pencil, Play, Plus, Send, Trash2, Webhook } from '@/components/icons';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';

@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Archive, ArchiveRestore, ListTree, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Archive, ArchiveRestore, ListTree, Pencil, Plus, Trash2 } from '@/components/icons';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';

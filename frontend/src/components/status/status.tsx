@@ -8,7 +8,7 @@ import {
   PauseCircle,
   RotateCw,
   XCircle,
-} from 'lucide-react';
+} from '@/components/icons';
 import { useState } from 'react';
 import { CodeBlock, JsonViewer } from '@/components/code/code';
 import { Badge, type BadgeTone } from '@/components/ui/misc';

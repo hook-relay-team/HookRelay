@@ -23,7 +23,7 @@ import {
   ChevronRight,
   Columns3,
   MoreHorizontal,
-} from 'lucide-react';
+} from '@/components/icons';
 import { useState } from 'react';
 import { EmptyState, ErrorState, TableSkeleton } from '@/components/feedback/feedback';
 import { Button } from '@/components/ui/button';

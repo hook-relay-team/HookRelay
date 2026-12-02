@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { X } from '@/components/icons';
 import {
   AlertDialog as AlertDialogPrimitive,
   Dialog as DialogPrimitive,

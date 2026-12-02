@@ -1,4 +1,4 @@
-import { Check, ChevronsUpDown, Plus, Trash2, X } from 'lucide-react';
+import { Check, ChevronsUpDown, Plus, Trash2, X } from '@/components/icons';
 import { useId, useState } from 'react';
 import {
   FormProvider,

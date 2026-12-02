@@ -1,4 +1,4 @@
-import { ChevronRight, Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { ChevronRight, Menu, PanelLeftClose, PanelLeftOpen } from '@/components/icons';
 import { LogoMark } from './LogoMark';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import { Link, NavLink } from 'react-router';

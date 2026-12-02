@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Activity, Inbox, Pencil, Send, Trash2 } from 'lucide-react';
+import { Activity, Inbox, Pencil, Send, Trash2 } from '@/components/icons';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {

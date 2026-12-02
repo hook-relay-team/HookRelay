@@ -1,4 +1,4 @@
-import { Eye, RotateCw } from 'lucide-react';
+import { Eye, RotateCw } from '@/components/icons';
 import { Link } from 'react-router';
 import { toast } from 'sonner';
 import {

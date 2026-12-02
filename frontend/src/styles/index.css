@@ -203,75 +203,18 @@
   color: var(--shiki-dark);
 }
 
-/*
- * Soft gradients, used for atmosphere and never for meaning. Single hue (the brand blue), mixed from
- * the theme tokens so light and dark both follow. Edges fade to transparent: nothing has a hard line.
- */
 @layer utilities {
-  .bg-hero-glow {
-    background-image: radial-gradient(
-      70% 60% at 50% 0%,
-      color-mix(in oklab, var(--brand) 20%, transparent),
-      transparent 75%
-    );
-  }
-  .dark .bg-hero-glow {
-    background-image: radial-gradient(
-      70% 60% at 50% 0%,
-      color-mix(in oklab, var(--brand) 26%, transparent),
-      transparent 75%
-    );
-  }
-  .bg-glow {
-    background-image: radial-gradient(
-      closest-side,
-      color-mix(in oklab, var(--brand) 22%, transparent),
-      transparent
-    );
-  }
-  .dark .bg-glow {
-    background-image: radial-gradient(
-      closest-side,
-      color-mix(in oklab, var(--brand) 30%, transparent),
-      transparent
-    );
-  }
-  /* A band of tint that fades in and out, so a section is felt rather than outlined. */
   .bg-wash {
-    background-image: linear-gradient(
-      to bottom,
-      transparent,
-      color-mix(in oklab, var(--brand) 8%, transparent) 30%,
-      color-mix(in oklab, var(--brand) 8%, transparent) 70%,
-      transparent
-    );
-  }
-  .dark .bg-wash {
-    background-image: linear-gradient(
-      to bottom,
-      transparent,
-      color-mix(in oklab, var(--brand) 11%, transparent) 30%,
-      color-mix(in oklab, var(--brand) 11%, transparent) 70%,
-      transparent
-    );
+    background-color: color-mix(in oklab, var(--brand) 6%, transparent);
   }
   .bg-cta {
-    background-image: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    background-color: var(--brand-deep);
   }
-  /* The dark panel: deep ink in light mode, a raised surface with a hint of blue in dark mode. */
   .bg-panel {
-    background-image: linear-gradient(
-      145deg,
-      var(--foreground),
-      color-mix(in oklab, var(--foreground) 68%, var(--brand-deep))
-    );
+    background-color: var(--foreground);
   }
   .dark .bg-panel {
-    background-image: linear-gradient(
-      145deg,
-      var(--card),
-      color-mix(in oklab, var(--card) 82%, var(--brand))
-    );
+    background-color: var(--card);
   }
 }
 

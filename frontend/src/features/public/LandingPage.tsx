@@ -281,7 +281,6 @@ function Feature({
         )}
       </Reveal>
       <Reveal className="relative isolate lg:col-span-7" delay={0.12} y={40}>
-        <div aria-hidden className="absolute -inset-8 -z-10 bg-glow opacity-60 sm:-inset-14" />
         {shot}
       </Reveal>
     </div>
@@ -380,30 +379,11 @@ export function LandingPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative overflow-x-clip">
-        {/* Atmosphere: soft single-hue glows that fade out, so sections never meet at a hard line. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1100px] bg-hero-glow"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute top-[1500px] -right-64 -z-10 size-[760px] bg-glow opacity-40"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute top-[3400px] -left-64 -z-10 size-[760px] bg-glow opacity-30"
-        />
-
-        {/* ------------------------------------------------------------ hero */}
         <section className="relative">
           <HeroShapes />
           <div className={cn(wrap, 'pt-16 text-center sm:pt-24')}>
-            <motion.p
-              {...rise(0)}
-              className="mx-auto inline-flex items-center gap-2 rounded-full border border-brand/15 bg-brand-soft/80 px-3.5 py-1 text-sm font-medium text-brand-ink backdrop-blur-sm"
-            >
-              <span className="size-1.5 rounded-full bg-brand" aria-hidden /> Webhook delivery,
-              handled
+            <motion.p {...rise(0)} className="text-sm font-semibold text-brand-ink">
+              Webhook delivery, handled
             </motion.p>
             <motion.h1
               {...rise(0.08)}
@@ -437,26 +417,7 @@ export function LandingPage() {
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.35 }}
             className={cn(wrap, 'mt-14 pb-16 sm:mt-20 sm:pb-24')}
           >
-            {/* The screenshot floats on a glow and a dot grid that both fade out toward the edges. */}
             <div className="relative">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -inset-x-8 -inset-y-12 sm:-inset-x-20"
-              >
-                <div className="absolute inset-0 bg-glow opacity-80" />
-                <svg
-                  width="100%"
-                  height="100%"
-                  className="absolute inset-0 text-brand/50 [mask-image:radial-gradient(closest-side,#000,transparent)]"
-                >
-                  <defs>
-                    <pattern id="hero-dots" width="22" height="22" patternUnits="userSpaceOnUse">
-                      <circle cx="2" cy="2" r="1.3" fill="currentColor" />
-                    </pattern>
-                  </defs>
-                  <rect width="100%" height="100%" fill="url(#hero-dots)" />
-                </svg>
-              </div>
               <div className="relative sm:px-4 lg:px-8">
                 <Tilt>
                   <Shot
@@ -707,10 +668,6 @@ webhook-signature: v1,K5oZfzN95Z9UVu1EsfQmfVNd9wA=
           className="scroll-mt-24 px-4 py-8 sm:px-6 lg:px-8"
         >
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-panel px-6 py-16 text-background shadow-pop sm:px-12 sm:py-20 dark:text-foreground">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -top-40 -right-32 size-[520px] bg-glow opacity-60"
-            />
             <Reveal className="relative max-w-2xl space-y-4">
               <p className="text-sm font-semibold text-background/70 dark:text-muted-foreground">
                 <span aria-hidden className="mr-2.5 inline-block h-0.5 w-6 bg-brand align-middle" />
@@ -773,7 +730,7 @@ webhook-signature: v1,K5oZfzN95Z9UVu1EsfQmfVNd9wA=
           </div>
         </section>
 
-        {/* ------------------------------------------------------------ call to action (inset gradient panel) */}
+        {/* ------------------------------------------------------------ call to action (inset panel) */}
         <section aria-labelledby="cta" className="px-4 pt-8 pb-20 sm:px-6 sm:pb-28 lg:px-8">
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-cta text-brand-foreground shadow-pop">
             <PanelShapes />

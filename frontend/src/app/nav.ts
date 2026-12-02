@@ -10,7 +10,7 @@ import {
   Settings,
   UserRound,
   Webhook,
-} from 'lucide-react';
+} from '@/components/icons';
 import type { NavItem } from '@/components';
 import { API_URL } from '@/lib/api';
 import type { PaletteCommand } from './CommandPalette';

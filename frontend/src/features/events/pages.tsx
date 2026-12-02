@@ -1,4 +1,4 @@
-import { Inbox, Send } from 'lucide-react';
+import { Inbox, Send } from '@/components/icons';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';

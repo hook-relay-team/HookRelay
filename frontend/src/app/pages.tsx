@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { FolderPlus } from 'lucide-react';
+import { FolderPlus } from '@/components/icons';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate, isRouteErrorResponse, useNavigate, useRouteError } from 'react-router';
 import {

@@ -1,4 +1,4 @@
-import { Inbox, RotateCw } from 'lucide-react';
+import { Inbox, RotateCw } from '@/components/icons';
 import { Link, useParams } from 'react-router';
 import { toast } from 'sonner';
 import {

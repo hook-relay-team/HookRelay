@@ -1,4 +1,4 @@
-import { Menu } from 'lucide-react';
+import { Menu } from '@/components/icons';
 import { LogoMark } from '@/components/layout/LogoMark';
 import {
   motion,
@@ -67,7 +67,7 @@ function useScrollSpy(ids: readonly string[]) {
   return active;
 }
 
-const pill = 'rounded-full px-3 py-1.5 text-sm transition-colors duration-150';
+const pill = 'rounded-md px-3 py-1.5 text-sm transition-colors duration-150';
 const idle = 'text-muted-foreground hover:bg-accent/70 hover:text-foreground';
 
 /**
@@ -167,7 +167,7 @@ export function PublicLayout({ children }: { children?: React.ReactNode }) {
           <motion.div
             aria-hidden
             style={{ opacity: glass }}
-            className="absolute inset-0 rounded-full border border-border/50 bg-background/70 shadow-pop backdrop-blur-xl"
+            className="absolute inset-0 rounded-xl border border-border/50 bg-background/70 shadow-pop backdrop-blur-xl"
           />
           <div className="relative flex w-full items-center gap-1">
             <Logo />
@@ -177,20 +177,15 @@ export function PublicLayout({ children }: { children?: React.ReactNode }) {
             <div className="ml-auto flex items-center gap-1.5">
               <ThemeToggle />
               {isLoading ? null : user ? (
-                <Button asChild size="sm" variant="brand" className="rounded-full">
+                <Button asChild size="sm" variant="brand">
                   <Link to="/app">Open dashboard</Link>
                 </Button>
               ) : (
                 <>
-                  <Button
-                    asChild
-                    size="sm"
-                    variant="ghost"
-                    className="hidden rounded-full sm:inline-flex"
-                  >
+                  <Button asChild size="sm" variant="ghost" className="hidden sm:inline-flex">
                     <Link to="/login">Sign in</Link>
                   </Button>
-                  <Button asChild size="sm" variant="brand" className="rounded-full">
+                  <Button asChild size="sm" variant="brand">
                     <Link to="/signup">Get started</Link>
                   </Button>
                 </>
@@ -198,12 +193,7 @@ export function PublicLayout({ children }: { children?: React.ReactNode }) {
               {/* Small screens: everything the inline links do, in a menu. */}
               <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
                 <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="rounded-full sm:hidden"
-                    aria-label="Menu"
-                  >
+                  <Button variant="ghost" size="icon" className="sm:hidden" aria-label="Menu">
                     <Menu aria-hidden />
                   </Button>
                 </DropdownMenuTrigger>
@@ -261,6 +251,17 @@ export function PublicLayout({ children }: { children?: React.ReactNode }) {
               rel="noreferrer"
             >
               API reference<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href="mailto:robin@lekkerei.de" className="hover:text-foreground">
+              Contact
+            </a>
+            <a
+              href="https://github.com/hook-relay-team/HookRelay"
+              className="hover:text-foreground"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
             </a>
             {user ? (
               <Link to="/app" className="hover:text-foreground">

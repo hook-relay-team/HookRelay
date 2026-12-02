@@ -1,4 +1,4 @@
-import { FolderPlus, Laptop, LogOut, Moon, Sun } from 'lucide-react';
+import { FolderPlus, Laptop, LogOut, Moon, Sun } from '@/components/icons';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import {

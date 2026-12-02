@@ -1,4 +1,4 @@
-import { House, LogOut, Search, UserRound } from 'lucide-react';
+import { House, LogOut, Search, UserRound } from '@/components/icons';
 import { useEffect } from 'react';
 import { Navigate, Outlet, useLocation, useMatches, useNavigate } from 'react-router';
 import {
