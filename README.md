@@ -8,14 +8,7 @@ Reliable webhook delivery. Your backend sends an event with one API call; HookRe
 - **Observe** every attempt (request, response, duration, error), filter and search logs, replay one delivery or many, and watch endpoint health on a dashboard.
 - **Stay safe**: SSRF protection (DNS resolved and pinned, private ranges blocked, no redirects), secrets encrypted at rest (AES-256-GCM), hashed API keys, per-project isolation.
 
-```
-hookrelay/
-├── backend/      Express 5 API + delivery worker + mock receiver   (own package.json, Dockerfile, tests)
-├── frontend/     React 19 + Vite dashboard, landing page, docs      (own package.json, Dockerfile, tests, e2e)
-├── docker-compose.yml
-├── PLAN.md       architecture, decisions and build notes
-└── .github/workflows/ci.yml
-```
+**Live:** [app](https://hook-relay-nu.vercel.app) · [API reference](https://hookrelay-oaql.onrender.com/api/docs/)
 
 `backend/` and `frontend/` are independent projects (not a workspace): each installs, runs, tests and deploys on its own. The only link is the API contract: the backend's Zod schemas generate `backend/openapi.json`, and the frontend generates its types from that file.
 
@@ -53,7 +46,7 @@ hook-relay/
 ├── postman/                     Postman collection + environment (success, failure, auth, invalid input)
 ├── scripts/                     README generator
 ├── docker-compose.yml           mongo, redis, api, worker, mock-receiver, web
-├── PLAN.md                      architecture and decision log
+├── docs/report/                 report screenshots
 └── REPORT.md                    project report with screenshots
 ```
 
@@ -143,7 +136,7 @@ npm install
 npm run dev              # http://localhost:5173, proxies /api to :4000
 ```
 
-In development the Vite dev server proxies `/api`, so the browser only talks to one origin and cookies need no CORS setup. Emails (verification, password reset) are printed in the API's terminal when no `SMTP_URL` is set.
+In development the Vite dev server proxies `/api`, so the browser only talks to one origin and cookies need no CORS setup. Password reset emails are printed in the API's terminal when no `SMTP_URL` is set.
 
 ## Configuration
 
@@ -225,8 +218,6 @@ Every route is also documented, with schemas and a "try it out" console, at `/ap
 | `POST` | `/api/auth/logout` | Public | Log out | 204 |
 | `POST` | `/api/auth/forgot-password` | Public | Request a password reset email | 200 |
 | `POST` | `/api/auth/reset-password` | Public | Set a new password from an emailed token | 200 |
-| `POST` | `/api/auth/verify-email` | Public | Verify an email address | 200 |
-| `POST` | `/api/auth/resend-verification` | Session | Resend the verification email | 200 |
 
 **Profile**
 
@@ -357,8 +348,6 @@ E2E_BASE_URL=http://localhost:8080 E2E_RECEIVER_URL=http://mock-receiver:4100 np
 
 (`E2E_RECEIVER_URL` is the receiver as the *worker* sees it; `E2E_RECEIVER_ADMIN_URL`, default `http://localhost:4100`, is how the test inspects it.)
 
-CI (`.github/workflows/ci.yml`) runs a backend job and a frontend job (install, lint, typecheck, test, build, plus checks that `openapi.json` and the generated frontend types are up to date), then the end-to-end job against the Docker stack.
-
 ## Keeping the API contract in sync
 
 ```bash
@@ -372,14 +361,20 @@ A backend test fails if a route is missing from (or extra in) the OpenAPI docume
 
 Husky runs `lint-staged` before each commit, linting only the folder a staged file belongs to. After cloning, run `npm install` at the repo root once (this installs the hook; it needs a git repository).
 
-## Putting it on GitHub
+## Deployment
 
-```bash
-git init -b main              # once; the repo is not initialised by the scaffold
-git add . && git commit -m "HookRelay"
-git remote add origin https://github.com/<you>/<repo>.git
-git push -u origin main
-```
+| Part | Host | URL |
+| --- | --- | --- |
+| Frontend | Vercel | https://hook-relay-nu.vercel.app |
+| Backend API | Render | https://hookrelay-oaql.onrender.com |
+
+- **Frontend:** set `VITE_API_URL` to the API URL at build time. `frontend/vercel.json` rewrites every path to `index.html` so client-side routes survive a reload.
+- **Backend:** set the required variables above, `NODE_ENV=production`, `CORS_ORIGINS` and `APP_URL` to the frontend URL, and keep `ALLOW_PRIVATE_TARGETS=false`. The delivery worker (`src/worker.ts`) must run as well as the API, or deliveries stay `pending`.
+- The two hosts are different sites, so the session cookie is `SameSite=None; Secure`. Browsers that block third-party cookies may not keep users signed in.
+
+## Repository
+
+The code lives at https://github.com/hook-relay-team/HookRelay.
 
 `.gitignore` already keeps `.env`, `node_modules`, build output and test artifacts out of the repository. Only `.env.example` files are committed.
 
@@ -391,4 +386,4 @@ git push -u origin main
 - **Security headers**: the `web` image (nginx) sends a strict Content-Security-Policy (no inline or `eval` scripts), `X-Frame-Options: DENY`, `nosniff`, a referrer policy and a permissions policy; they live in `frontend/security-headers.conf`. If you add third-party scripts, fonts or APIs to the app, extend the policy there. The API sends its own headers (helmet).
 - **Backups**: MongoDB holds everything durable. Redis only holds the queue; the sweeper rebuilds it from MongoDB if it is lost.
 
-See [`PLAN.md`](PLAN.md) for the design and decision log, and [`backend/README.md`](backend/README.md) / [`frontend/README.md`](frontend/README.md) for each project.
+See [`backend/README.md`](backend/README.md) and [`frontend/README.md`](frontend/README.md) for each project.
