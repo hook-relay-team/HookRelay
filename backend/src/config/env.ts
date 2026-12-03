@@ -34,6 +34,8 @@ const schema = z.object({
   ALLOW_PRIVATE_TARGETS: bool.default(false),
   MAX_PAYLOAD_BYTES: z.coerce.number().int().positive().default(262_144),
   API_KEY_RATE_LIMIT_PER_MIN: z.coerce.number().int().positive().default(600),
+  // For hosts with a single process (free tiers); otherwise run src/worker.ts separately.
+  RUN_WORKER_IN_API: bool.default(false),
   WORKER_CONCURRENCY: z.coerce.number().int().positive().default(20),
   MAX_ENDPOINT_CONCURRENCY: z.coerce.number().int().positive().default(5),
   MOCK_RECEIVER_PORT: z.coerce.number().int().default(4100),

@@ -161,6 +161,7 @@ Validated at startup by `src/config/env.ts`: the process exits with a clear mess
 | `ALLOW_PRIVATE_TARGETS` | `false` | `true` allows `http://` and private/loopback targets. **Development only** |
 | `MAX_PAYLOAD_BYTES` | `262144` | Maximum request body (256 KB) |
 | `API_KEY_RATE_LIMIT_PER_MIN` | `600` | Ingestion rate limit per API key (per API process) |
+| `RUN_WORKER_IN_API` | `false` | `true` runs the delivery worker inside the API process, for hosts with only one process |
 | `WORKER_CONCURRENCY` | `20` | Deliveries a worker processes at once |
 | `MAX_ENDPOINT_CONCURRENCY` | `5` | In-flight requests allowed per endpoint |
 | `MOCK_RECEIVER_PORT` | `4100` | Port of the mock receiver |
@@ -369,7 +370,7 @@ Husky runs `lint-staged` before each commit, linting only the folder a staged fi
 | Backend API | Render | https://hookrelay-oaql.onrender.com |
 
 - **Frontend:** set `VITE_API_URL` to the API URL at build time. `frontend/vercel.json` rewrites every path to `index.html` so client-side routes survive a reload.
-- **Backend:** set the required variables above, `NODE_ENV=production`, `CORS_ORIGINS` and `APP_URL` to the frontend URL, and keep `ALLOW_PRIVATE_TARGETS=false`. The delivery worker (`src/worker.ts`) must run as well as the API, or deliveries stay `pending`.
+- **Backend:** set the required variables above, `NODE_ENV=production`, `CORS_ORIGINS` and `APP_URL` to the frontend URL, and keep `ALLOW_PRIVATE_TARGETS=false`. The delivery worker must run too, or deliveries stay `pending`: either as its own process (`node dist/worker.js`) or, on a single free instance, with `RUN_WORKER_IN_API=true` (deliveries and retries pause while the instance sleeps).
 - The two hosts are different sites, so the session cookie is `SameSite=None; Secure`. Browsers that block third-party cookies may not keep users signed in.
 
 ## Repository
